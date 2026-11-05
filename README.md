@@ -79,4 +79,33 @@ Verifica que se puedan introducir las direcciones de origen y destino y seleccio
 
 Datos y servicios adicionales
 
-Comprueba la introducción y valid
+Comprueba la introducción y validación del número telefónico, el registro de la tarjeta bancaria, el mensaje para el conductor y la selección de los servicios adicionales.
+
+Solicitud del taxi
+
+Verifica que se pueda solicitar el taxi y que aparezca correctamente el modal de búsqueda.
+
+Información del conductor
+
+Comprueba que, después de la solicitud, se muestre la información correspondiente al conductor.
+
+Solución de problemas
+
+Si alguna prueba falla, revisa los siguientes elementos:
+
+Que la aplicación Urban Routes esté disponible.
+Que Google Chrome y la configuración de Selenium sean compatibles.
+Que los datos utilizados durante las pruebas sean correctos.
+Que los localizadores de los elementos de la página sean válidos.
+Que los tiempos de espera permitan cargar correctamente los elementos.
+Que los resultados obtenidos coincidan con las validaciones esperadas.
+
+Esta revisión permitirá identificar posibles errores en los datos de prueba, los localizadores o la automatización implementada.
+
+7. Resumen
+
+El proyecto permite automatizar y verificar el proceso de solicitud de un taxi en la aplicación web Urban Routes mediante Selenium WebDriver y pytest.
+
+La ejecución de las pruebas permite comprobar las principales funcionalidades del servicio, desde la configuración del viaje hasta la visualización de la información del conductor.
+
+La última ejecución validada reportó un resultado de 2 pruebas aprobadas (2 passed), confirmando que las pruebas ejecutadas finalizaron satisfactoriamente.
