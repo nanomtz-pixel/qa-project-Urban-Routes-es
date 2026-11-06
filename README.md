@@ -6,22 +6,33 @@
 
 Este proyecto consiste en automatizar pruebas de la aplicación web **Urban Routes**, utilizando Selenium WebDriver y Pytest.
 
-El objetivo es verificar el flujo de solicitud de un taxi, desde la configuración de las direcciones hasta la confirmación de la búsqueda y la detección de la información del conductor.
+El objetivo es verificar el flujo de solicitud de un taxi, desde la configuración de las direcciones hasta la aparición del modal de búsqueda del automóvil.
 
-Se comprueba el funcionamiento de las principales interacciones de la aplicación mediante pruebas automatizadas.
+Se comprueba el funcionamiento de las principales interacciones de la aplicación mediante nueve pruebas automatizadas e independientes.
 
 ## 2. Archivos del proyecto
 
-A continuación, se describen los archivos principales del proyecto y su función:
+A continuación, se describen los archivos principales y su función:
 
-| **Archivo** | **Descripción** |
+| Archivo | Descripción |
 |---|---|
-| `main.py` | Contiene los localizadores, métodos de automatización y casos de prueba. |
-| `data.py` | Contiene los datos utilizados durante las pruebas. |
+| `main.py` | Contiene los nueve casos de prueba, las fixtures y las validaciones mediante aserciones. |
+| `pages.py` | Contiene los localizadores y métodos para interactuar con los elementos de la aplicación, siguiendo el patrón Page Object Model (POM). |
+| `helpers.py` | Contiene la función `retrieve_phone_code()`, utilizada para recuperar el código SMS desde los registros de rendimiento de Chrome. |
+| `data.py` | Contiene los datos utilizados durante las pruebas, como las direcciones, el número telefónico y los datos de la tarjeta. |
 | `README.md` | Contiene la descripción del proyecto y las instrucciones para ejecutar las pruebas. |
 | `.gitignore` | Especifica los archivos y carpetas que Git debe ignorar. |
 
-## 3. Requisitos
+## 3. Tecnologías y herramientas utilizadas
+
+- **Python:** lenguaje de programación utilizado para desarrollar las pruebas.
+- **Selenium WebDriver:** herramienta para automatizar las interacciones con la aplicación web.
+- **Pytest:** framework utilizado para organizar y ejecutar las pruebas automatizadas.
+- **Page Object Model (POM):** patrón de diseño utilizado para separar los localizadores y las acciones de la página de los casos de prueba.
+- **Chrome:** navegador utilizado para ejecutar las pruebas.
+- **Git y GitHub:** herramientas para el control de versiones y el almacenamiento del código fuente.
+
+### 3.1. Requisitos
 
 Antes de ejecutar las pruebas, asegúrate de contar con los siguientes elementos:
 
@@ -31,7 +42,7 @@ Antes de ejecutar las pruebas, asegúrate de contar con los siguientes elementos
 - Acceso a la aplicación de pruebas Urban Routes.
 - PyCharm o una terminal compatible.
 
-### 3.1. Instalación de las librerías
+### 3.2. Instalación de las librerías
 
 Ejecuta el siguiente comando en la terminal para instalar las dependencias necesarias:
 
@@ -61,33 +72,39 @@ Las opciones utilizadas son:
 
 ## 5. Escenarios automatizados
 
-La automatización contempla las siguientes acciones:
+El proyecto contiene nueve pruebas independientes que verifican las siguientes funcionalidades:
 
-1. Configuración de las direcciones de origen y destino.
-2. Selección de la tarifa Comfort.
-3. Introducción y confirmación del número de teléfono mediante código SMS.
-4. Agregado de una tarjeta bancaria.
-5. Introducción de un mensaje para el conductor.
-6. Activación de la opción de manta y pañuelos.
-7. Selección de dos unidades de helado.
-8. Solicitud del taxi.
-9. Verificación del modal de búsqueda del automóvil.
-10. Espera y detección de la información del conductor.
+1. **Configuración de la ruta:** comprobar que se establezcan correctamente las direcciones de origen y destino.
+2. **Selección de tarifa Comfort:** verificar que la tarifa Comfort quede seleccionada.
+3. **Registro del número telefónico:** comprobar que el número telefónico se introduzca correctamente.
+4. **Agregado de tarjeta bancaria:** verificar que la tarjeta se registre como método de pago.
+5. **Código de seguridad:** comprobar que el CVV se introduzca correctamente en el formulario de la tarjeta.
+6. **Mensaje para el conductor:** verificar que el mensaje se introduzca correctamente.
+7. **Solicitud de manta y pañuelos:** comprobar que la opción correspondiente quede seleccionada.
+8. **Pedido de dos helados:** verificar que el contador muestre dos unidades.
+9. **Modal de búsqueda del taxi:** comprobar que aparezca el modal de búsqueda del automóvil después de completar el flujo de solicitud.
 
 ## 6. Resultados de las pruebas
 
-En la última ejecución validada se obtuvieron los siguientes resultados:
+En la última ejecución realizada en PyCharm, los nueve casos de prueba finalizaron correctamente.
 
 ```text
-collected 2 items
+collected 9 items
 
-main.py::TestUrbanRoutes::test_set_route PASSED
-main.py::TestUrbanRoutes::test_select_comfort PASSED
+main.py::test_configure_starting_route PASSED
+main.py::test_select_comfort_tariff PASSED
+main.py::test_register_phone_number PASSED
+main.py::test_add_bank_card PASSED
+main.py::test_confirm_security_code PASSED
+main.py::test_send_message_to_driver PASSED
+main.py::test_request_blanket_and_tissues PASSED
+main.py::test_order_two_ice_creams PASSED
+main.py::test_taxi_search_modal_appears PASSED
 
-2 passed
+======================== 9 passed in 84.77s ========================
 ```
 
-También se verificó que Selenium detectara el cambio del modal de búsqueda de automóvil a la información del conductor.
+**Resultado:** 9 pruebas aprobadas, sin fallos en esa ejecución.
 
 ### 6.1. Solución de problemas
 
@@ -113,4 +130,4 @@ https://github.com/nanomtz-pixel/qa-project-Urban-Routes-es
 
 El proyecto permite comprobar mediante pruebas automatizadas el flujo de solicitud de un taxi en Urban Routes.
 
-La implementación de Selenium WebDriver y Pytest facilita la validación de las interacciones principales de la aplicación y la detección de posibles errores durante el proceso de reserva.
+La implementación de Selenium WebDriver, Pytest y el patrón Page Object Model facilita la organización, ejecución y mantenimiento de las pruebas, así como la validación de las principales interacciones de la aplicación.
