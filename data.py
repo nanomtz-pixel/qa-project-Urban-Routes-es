@@ -1,4 +1,4 @@
-urban_routes_url = 'https://cnt-10b4d6e6-b5e3-4695-b012-99572006a051.containerhub.tripleten-services.com?lng=es'
+urban_routes_url = 'https://servidor-de-pruebas...'
 address_from = 'East 2nd Street, 601'
 address_to = '1300 1st St'
 phone_number = '+11231231212'
